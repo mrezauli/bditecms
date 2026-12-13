@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Enrollments\Schemas;
 
+use App\Models\Enrollment;
 use App\Models\Exam;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class EnrollmentForm
@@ -12,6 +14,15 @@ class EnrollmentForm
     {
         return $schema
             ->components([
+                TextInput::make('passer_id')
+                    ->label('Passer ID')
+                    ->placeholder('XXXX-XXXX')
+                    ->helperText('Assign only when the examinee has passed. Format: XXXX-XXXX.')
+                    ->maxLength(9)
+                    ->rules(['regex:'.Enrollment::PASSER_ID_PATTERN])
+                    ->unique(ignoreRecord: true)
+                    ->live(onBlur: true)
+                    ->afterStateUpdated(fn ($state, $set) => $set('passer_id', filled($state) ? strtoupper(trim($state)) : null)),
                 Select::make('exam_id')
                     ->relationship('exam', 'acronym')
                     ->getOptionLabelFromRecordUsing(fn (Exam $exam) => $exam->label)
@@ -49,6 +60,10 @@ class EnrollmentForm
                 Select::make('ninth_answer_id')
                     ->relationship('ninthAnswer', 'label')
                     ->required(),
+                Select::make('tenth_answer_id')
+                    ->relationship('tenthAnswer', 'label'),
+                Select::make('eleventh_answer_id')
+                    ->relationship('eleventhAnswer', 'label'),
             ]);
     }
 }

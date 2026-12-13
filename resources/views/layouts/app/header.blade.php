@@ -22,6 +22,11 @@
                 {{ __('Applied exams') }}
             </flux:navbar.item>
 
+            <flux:navbar.item icon="identification" :href="route('admit.cards')"
+                :current="request()->routeIs('admit.cards')" wire:navigate>
+                {{ __('Admit Cards') }}
+            </flux:navbar.item>
+
             <flux:navbar.item icon="banknotes" :href="route('payment.details')"
                 :current="request()->routeIs('payment.details')" wire:navigate>
                 {{ __('Payment Details') }}
@@ -73,6 +78,11 @@
                 <flux:sidebar.item icon="clipboard-document-list" :href="route('applied.exams')"
                     :current="request()->routeIs('applied.exams')" wire:navigate>
                     {{ __('Applied exams') }}
+                </flux:sidebar.item>
+
+                <flux:sidebar.item icon="identification" :href="route('admit.cards')"
+                    :current="request()->routeIs('admit.cards')" wire:navigate>
+                    {{ __('Admit Cards') }}
                 </flux:sidebar.item>
             </flux:sidebar.group>
 

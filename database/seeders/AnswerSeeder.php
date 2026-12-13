@@ -107,5 +107,21 @@ class AnswerSeeder extends Seeder
         Answer::updateOrCreate(['label' => 'E', 'content' => 'Search site, such as Google, Yahoo, etc.', 'question_id' => $q9->id])->setStatus('active');
         Answer::updateOrCreate(['label' => 'F', 'content' => 'Advertisement', 'question_id' => $q9->id])->setStatus('active');
         Answer::updateOrCreate(['label' => 'G', 'content' => 'None of the above', 'question_id' => $q9->id])->setStatus('active');
+
+        $q10 = Question::where('label', 'Q10')->first();
+        Answer::updateOrCreate(['label' => 'A', 'content' => 'By written', 'question_id' => $q10->id])->setStatus('active');
+        Answer::updateOrCreate(['label' => 'B', 'content' => 'By mcq', 'question_id' => $q10->id])->setStatus('active');
+        Answer::updateOrCreate(['label' => 'C', 'content' => 'By preliminary', 'question_id' => $q10->id])->setStatus('active');
+        Answer::updateOrCreate(['label' => 'D', 'content' => 'By viva', 'question_id' => $q10->id])->setStatus('active');
+
+        $q11 = Question::where('label', 'Q11')->first();
+        Answer::updateOrCreate(['label' => 'A', 'content' => 'Seminar', 'question_id' => $q11->id])->setStatus('active');
+        Answer::updateOrCreate(['label' => 'B', 'content' => 'Information from friends or colleagues', 'question_id' => $q11->id])->setStatus('active');
+        Answer::updateOrCreate(['label' => 'C', 'content' => 'Advice from teachers or supervisors', 'question_id' => $q11->id])->setStatus('active');
+        Answer::updateOrCreate(['label' => 'D', 'content' => 'Website of the Exam implementing body', 'question_id' => $q11->id])->setStatus('active');
+        Answer::updateOrCreate(['label' => 'E', 'content' => 'Search site, such as Google, Yahoo, etc.', 'question_id' => $q11->id])->setStatus('active');
+        Answer::updateOrCreate(['label' => 'F', 'content' => 'Advertisement', 'question_id' => $q11->id])->setStatus('active');
+        Answer::updateOrCreate(['label' => 'G', 'content' => 'None of the above', 'question_id' => $q11->id])->setStatus('active');
+
     }
 }

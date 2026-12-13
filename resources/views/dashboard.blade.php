@@ -12,6 +12,15 @@
                 </div>
             </a>
 
+            <a href="{{ route('admit.cards') }}"
+                class="group flex flex-col gap-3 rounded-xl border border-neutral-200 bg-white p-6 transition-all hover:border-sky-300 hover:shadow-md dark:border-neutral-700 dark:bg-neutral-900 dark:hover:border-sky-600">
+                <flux:icon name="identification" class="size-8 text-amber-500 dark:text-amber-400" />
+                <div>
+                    <flux:heading size="lg">{{ __('Admit Cards') }}</flux:heading>
+                    <flux:text class="text-sm">{{ __('Download your admit card and view your roll number') }}</flux:text>
+                </div>
+            </a>
+
             <a href="{{ route('issues') }}"
                 class="group flex flex-col gap-3 rounded-xl border border-neutral-200 bg-white p-6 transition-all hover:border-sky-300 hover:shadow-md dark:border-neutral-700 dark:bg-neutral-900 dark:hover:border-sky-600">
                 <flux:icon name="chat-bubble-left-right" class="size-8 text-emerald-500 dark:text-emerald-400" />

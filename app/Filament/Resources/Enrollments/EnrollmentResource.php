@@ -62,6 +62,8 @@ class EnrollmentResource extends Resource
             'seventhAnswer',
             'eighthAnswer',
             'ninthAnswer',
+            'tenthAnswer',
+            'eleventhAnswer',
             'payment',
         ]);
     }

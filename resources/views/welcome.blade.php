@@ -1052,6 +1052,7 @@
                 <a href="#venues" class="nav-link">Venues</a>
                 <a href="#news" class="nav-link">Notices</a>
                 <a href="#partners" class="nav-link">Partners</a>
+                <a href="{{ route('certificate.verify') }}" class="nav-link">Verify Certificate</a>
             </div>
 
             <div style="display:flex;align-items:center;gap:10px">
@@ -1083,6 +1084,7 @@
                 <a href="#venues" class="nav-link">Venues</a>
                 <a href="#news" class="nav-link">Notices</a>
                 <a href="#partners" class="nav-link">Partners</a>
+                <a href="{{ route('certificate.verify') }}" class="nav-link">Verify Certificate</a>
                 @if (Route::has('login'))
                     @auth
                         <a href="{{ route('dashboard') }}" class="cta-btn" style="margin-top:10px;text-align:center">Dashboard</a>
@@ -1918,6 +1920,7 @@
                 <a href="#">Exam Schedule</a>
                 <a href="#">Exam Venues</a>
                 <a href="#">Registration</a>
+                <a href="{{ route('certificate.verify') }}">Verify Certificate</a>
             </div>
             <div>
                 <div class="footer-head">Resources</div>

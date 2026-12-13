@@ -33,6 +33,18 @@ class EnrollmentFactory extends Factory
             'seventh_answer_id' => Answer::inRandomOrder()->value('id') ?? Answer::factory(),
             'eighth_answer_id' => Answer::inRandomOrder()->value('id') ?? Answer::factory(),
             'ninth_answer_id' => Answer::inRandomOrder()->value('id') ?? Answer::factory(),
+            'tenth_answer_id' => Answer::inRandomOrder()->value('id') ?? Answer::factory(),
+            'eleventh_answer_id' => Answer::inRandomOrder()->value('id') ?? Answer::factory(),
         ];
+    }
+
+    /**
+     * Indicate that the enrollment belongs to a passer and has a certificate ID.
+     */
+    public function passed(?string $passerId = null): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'passer_id' => $passerId ?? strtoupper(fake()->bothify('????-####')),
+        ]);
     }
 }

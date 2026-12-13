@@ -19,6 +19,17 @@ class EnrollmentInfolist
     {
         return $schema
             ->components([
+                TextEntry::make('roll_number')
+                    ->label('Roll Number')
+                    ->copyable()
+                    ->placeholder('-'),
+                TextEntry::make('passer_id')
+                    ->label('Passer ID')
+                    ->placeholder('-'),
+                TextEntry::make('attended_at')
+                    ->label('Attended At')
+                    ->dateTime('d M Y, h:i A')
+                    ->placeholder('Not attended'),
                 TextEntry::make('exam.acronym')
                     ->label('Exam'),
                 TextEntry::make('type.name')
@@ -34,6 +45,8 @@ class EnrollmentInfolist
                 self::answerEntry('seventhAnswer', '7th Answer'),
                 self::answerEntry('eighthAnswer', '8th Answer'),
                 self::answerEntry('ninthAnswer', '9th Answer'),
+                self::answerEntry('tenthAnswer', '10th Answer'),
+                self::answerEntry('eleventhAnswer', '11th Answer'),
                 TextEntry::make('created_at')
                     ->dateTime()
                     ->placeholder('-'),

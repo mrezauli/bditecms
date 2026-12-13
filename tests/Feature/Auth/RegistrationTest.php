@@ -39,7 +39,7 @@ function seedRegistrationContext(): array
         'district' => District::factory()->for(Division::factory())->create(),
         'university' => University::factory()->for(UniversityCategory::factory())->create(),
         'answer_ids' => Question::factory(9)
-            ->sequence(fn ($sequence) => ['label' => 'Q'.$sequence->index])
+            ->sequence(fn ($sequence) => ['label' => 'Q'.($sequence->index + 1)])
             ->create()
             ->map(fn ($question) => Answer::factory()->for($question)->create()->id)
             ->all(),
@@ -416,6 +416,68 @@ test('fe exam accepts correct name when half-passer name is known', function () 
     ]))->assertSessionHasNoErrors();
 
     $this->assertAuthenticated();
+});
+
+function activateExtraRegistrationQuestions(): array
+{
+    Question::query()->get()->each->setStatus('active');
+    Answer::query()->get()->each->setStatus('active');
+
+    $tenth = Question::factory()->create([
+        'label' => 'Q10',
+        'content' => 'How did you pass exam?',
+    ]);
+    $tenth->setStatus('active');
+    $tenthAnswer = Answer::factory()->for($tenth)->create(['content' => 'By MCQ']);
+    $tenthAnswer->setStatus('active');
+
+    $eleventh = Question::factory()->create([
+        'label' => 'Q11',
+        'content' => 'What motivated you to attend the exam?',
+    ]);
+    $eleventh->setStatus('active');
+    $eleventhAnswer = Answer::factory()->for($eleventh)->create(['content' => 'Career growth']);
+    $eleventhAnswer->setStatus('active');
+
+    return [$tenthAnswer, $eleventhAnswer];
+}
+
+test('registration screen shows q10 and q11 with their answers when active', function () {
+    seedRegistrationContext();
+    [$tenthAnswer, $eleventhAnswer] = activateExtraRegistrationQuestions();
+
+    $this->get(route('register'))
+        ->assertOk()
+        ->assertSee('Q10 - How did you pass exam?')
+        ->assertSee($tenthAnswer->content)
+        ->assertSee('Q11 - What motivated you to attend the exam?')
+        ->assertSee($eleventhAnswer->content);
+});
+
+test('registration requires q10 and q11 answers when those questions are active', function () {
+    $context = seedRegistrationContext();
+    activateExtraRegistrationQuestions();
+
+    $this->post(route('register.store'), registrationPayload($context))
+        ->assertSessionHasErrors(['tenth_answer_id', 'eleventh_answer_id']);
+});
+
+test('registration stores q10 and q11 answers when active', function () {
+    $context = seedRegistrationContext();
+    [$tenthAnswer, $eleventhAnswer] = activateExtraRegistrationQuestions();
+
+    $this->post(route('register.store'), registrationPayload($context, [
+        'tenth_answer_id' => $tenthAnswer->id,
+        'eleventh_answer_id' => $eleventhAnswer->id,
+    ]))->assertSessionHasNoErrors();
+
+    $user = User::query()->where('email', 'jane@example.com')->firstOrFail();
+
+    $this->assertDatabaseHas('enrollments', [
+        'user_id' => $user->id,
+        'tenth_answer_id' => $tenthAnswer->id,
+        'eleventh_answer_id' => $eleventhAnswer->id,
+    ]);
 });
 
 test('half-passer-only id completes registration end to end', function () {

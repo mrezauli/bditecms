@@ -35,6 +35,8 @@ class EnrollmentSeeder extends Seeder
             'seventh_answer_id',
             'eighth_answer_id',
             'ninth_answer_id',
+            'tenth_answer_id',
+            'eleventh_answer_id',
         ];
 
         foreach ($users as $index => $user) {

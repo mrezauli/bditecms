@@ -68,7 +68,7 @@ class RegisterPreviewController extends Controller
         }
 
         // Keep all answer fields and personal fields
-        foreach (['first_answer_id', 'second_answer_id', 'third_answer_id', 'fourth_answer_id', 'fifth_answer_id', 'sixth_answer_id', 'seventh_answer_id', 'eighth_answer_id', 'ninth_answer_id', 'date_of_birth', 'gender_id', 'occupation', 'mobile_number', 'post_code', 'district_id', 'university_id', 'other_university_name', 'present_address', 'work_address'] as $key) {
+        foreach (['first_answer_id', 'second_answer_id', 'third_answer_id', 'fourth_answer_id', 'fifth_answer_id', 'sixth_answer_id', 'seventh_answer_id', 'eighth_answer_id', 'ninth_answer_id', 'tenth_answer_id', 'eleventh_answer_id', 'date_of_birth', 'gender_id', 'occupation', 'mobile_number', 'post_code', 'district_id', 'university_id', 'other_university_name', 'present_address', 'work_address'] as $key) {
             if (array_key_exists($key, $input)) {
                 $validated[$key] = $input[$key];
             }
@@ -150,22 +150,22 @@ class RegisterPreviewController extends Controller
             $intake = Intake::where('exam_id', $validated['exam_id'])->get()->first(fn (Intake $i) => $i->isRegistrationOpen());
         }
 
-        $questions = Question::currentStatus('active')->orderBy('label')->get()->keyBy('id');
-        // Need mapping of answer fields to question
-        $orderedQuestions = Question::currentStatus('active')->orderBy('label')->get();
-        $answerFields = ['first_answer_id', 'second_answer_id', 'third_answer_id', 'fourth_answer_id', 'fifth_answer_id', 'sixth_answer_id', 'seventh_answer_id', 'eighth_answer_id', 'ninth_answer_id'];
         $qa = [];
-        foreach ($answerFields as $idx => $field) {
-            $question = $orderedQuestions[$idx] ?? null;
+        foreach (Question::orderedByLabel() as $question) {
+            $field = $question->answerField();
+
+            if (! $field) {
+                continue;
+            }
+
             $answerId = $validated[$field] ?? null;
             $answer = $answerId ? Answer::find($answerId) : null;
-            if ($question) {
-                $qa[] = [
-                    'label' => $question->label,
-                    'question' => $question->content,
-                    'answer' => $answer?->content ?? '—',
-                ];
-            }
+
+            $qa[] = [
+                'label' => $question->label,
+                'question' => $question->content,
+                'answer' => $answer?->content ?? '—',
+            ];
         }
 
         return [

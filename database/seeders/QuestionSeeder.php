@@ -18,5 +18,8 @@ class QuestionSeeder extends Seeder
         Question::updateOrCreate(['label' => 'Q7', 'content' => 'Are you interested in working Japanese companies in your country?'])->setStatus('active');
         Question::updateOrCreate(['label' => 'Q8', 'content' => 'What kind of materials did you use to prepare for the exam?'])->setStatus('active');
         Question::updateOrCreate(['label' => 'Q9', 'content' => 'How did you know this Examination?'])->setStatus('active');
+        Question::updateOrCreate(['label' => 'Q10', 'content' => 'How did you pass exam?'])->setStatus('active');
+        Question::updateOrCreate(['label' => 'Q11', 'content' => 'What motivation bring you to attend exam?'])->setStatus('active');
+
     }
 }
