@@ -13,6 +13,7 @@ use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class QuestionsTable
 {
@@ -25,6 +26,9 @@ class QuestionsTable
                 TextColumn::make('content')
                     ->searchable()
                     ->words(10, end: ' ...more'),
+                TextColumn::make('answers_count')
+                    ->label('Answers')
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -39,6 +43,7 @@ class QuestionsTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('created_at', 'desc')
+            ->modifyQueryUsing(fn (Builder $query) => $query->withCount('answers'))
             ->filters([
                 TrashedFilter::make(),
             ])

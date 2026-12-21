@@ -20,4 +20,9 @@ class Division extends Model
     {
         return $this->hasMany(District::class);
     }
+
+    public function sites(): HasMany
+    {
+        return $this->hasMany(Site::class);
+    }
 }

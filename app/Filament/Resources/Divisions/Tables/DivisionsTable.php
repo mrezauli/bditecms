@@ -13,6 +13,7 @@ use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class DivisionsTable
 {
@@ -25,6 +26,12 @@ class DivisionsTable
                 TextColumn::make('name_bn')
                     ->label('Name (BN)')
                     ->searchable(),
+                TextColumn::make('districts_count')
+                    ->label('Districts')
+                    ->sortable(),
+                TextColumn::make('sites_count')
+                    ->label('Sites')
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -54,6 +61,7 @@ class DivisionsTable
                     ForceDeleteBulkAction::make(),
                     RestoreBulkAction::make(),
                 ]),
-            ]);
+            ])
+            ->modifyQueryUsing(fn (Builder $query) => $query->withCount(['districts', 'sites']));
     }
 }
