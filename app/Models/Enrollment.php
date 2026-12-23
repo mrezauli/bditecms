@@ -104,6 +104,11 @@ class Enrollment extends Model
         return $this->belongsTo(Type::class);
     }
 
+    public function examType(): ?string
+    {
+        return $this->type?->name;
+    }
+
     public function site(): BelongsTo
     {
         return $this->belongsTo(Site::class);

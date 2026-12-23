@@ -17,7 +17,7 @@ class ListHalfPassers extends ListRecords
             CreateAction::make(),
             ExcelImportAction::make()
                 ->label('Import Excel')
-                ->icon('heroicon-o-arrow-up-trapezoid')
+                ->icon('heroicon-o-arrow-up-tray')
                 ->importColumns(['examinee_no', 'name', 'type_id', 'intake_id'])
                 ->validateUsing([
                     'examinee_no' => 'required|string|max:255',

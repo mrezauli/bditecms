@@ -1,7 +1,9 @@
 <?php
 
+use App\Models\District;
 use App\Models\Enrollment;
 use App\Models\Payment;
+use App\Models\Profile;
 use App\Models\User;
 use HasinHayder\Sslcommerz\Data\PaymentResponse;
 use HasinHayder\Sslcommerz\Facades\Sslcommerz;
@@ -79,6 +81,40 @@ test('pay creates a pending payment and redirects to the gateway', function () {
         'user_id' => $owner->id,
         'status' => 'Pending',
     ]);
+});
+
+test('pay sends customer phone and address from profile to gateway', function () {
+    $owner = createVerifiedUser();
+    $district = District::factory()->create();
+    Profile::factory()->create([
+        'user_id' => $owner->id,
+        'district_id' => $district->id,
+        'mobile_number' => '312345678',
+        'present_address' => 'House 1, Road 2, Dhaka',
+        'post_code' => '1207',
+    ]);
+    $enrollment = Enrollment::factory()->create(['user_id' => $owner->id]);
+
+    $client = Mockery::mock(SslcommerzClient::class);
+    $client->shouldReceive('setCustomer')
+        ->once()
+        ->with($owner->name, $owner->email, '01312345678', 'House 1, Road 2, Dhaka', $district->name, $district->name, '1207')
+        ->andReturnSelf();
+    $client->shouldReceive('setShippingInfo')
+        ->once()
+        ->with(1, 'House 1, Road 2, Dhaka', $owner->name, $district->name, $district->name, '1207', 'Bangladesh')
+        ->andReturnSelf();
+    $client->shouldReceive('makePayment')->once()->andReturn(
+        new PaymentResponse(['status' => 'SUCCESS', 'GatewayPageURL' => 'https://pay.sslcommerz.com/abc'])
+    );
+    Sslcommerz::shouldReceive('setOrder')
+        ->once()
+        ->withArgs(fn ($amount, $transactionId, $productName, $productCategory) => $productCategory === 'Exam Fee')
+        ->andReturn($client);
+
+    $response = $this->actingAs($owner)->get(route('enrollment.pay', $enrollment));
+
+    $response->assertRedirect('https://pay.sslcommerz.com/abc');
 });
 
 test('success callback rejects a tampered hash', function () {

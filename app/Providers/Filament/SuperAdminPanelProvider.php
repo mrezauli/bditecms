@@ -42,7 +42,7 @@ class SuperAdminPanelProvider extends PanelProvider
             ])
             ->maxContentWidth(Width::Full)
             ->subNavigationPosition(SubNavigationPosition::End)
-            ->viteTheme('resources/css/filament/theme.css')
+            // ->viteTheme('resources/css/filament/theme.css')
             ->unsavedChangesAlerts()
             ->databaseTransactions()
             // ->strictAuthorization()
