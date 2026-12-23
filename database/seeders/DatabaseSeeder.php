@@ -76,6 +76,7 @@ class DatabaseSeeder extends Seeder
         //     'role' => RoleEnum::User->value,
         // ]);
 
+
         if (App::environment('local')) {
             Answer::factory(1000)->create()->each->setStatus('active');
             District::factory(10)->create()->each->setStatus('active');
@@ -118,6 +119,26 @@ class DatabaseSeeder extends Seeder
 
                 HalfPasserSeeder::class,
             ]);
+
+        //     'name' => 'Admin',
+        //     'email' => 'admin@admin.admin',
+        //     'password' => Hash::make('Pa$$w0rd!'),
+
+        //     'name' => 'Super Admin',
+        //     'email' => 'super@admin.superadmin',
+        //     'password' => Hash::make('Pa$$w0rd!'),
+
+        //     'name' => 'User 1',
+        //     'email' => 'user1@user.user',
+        //     'password' => Hash::make('Pa$$w0rd!'),
+
+        //     'name' => 'User 2',
+        //     'email' => 'user2@user.user',
+        //     'password' => Hash::make('Pa$$w0rd!'),
+
+        //     'name' => 'User 3',
+        //     'email' => 'user3@user.user',
+        //     'password' => Hash::make('Pa$$w0rd!'),
         }
     }
 }
