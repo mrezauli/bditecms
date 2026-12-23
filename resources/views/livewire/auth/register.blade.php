@@ -272,10 +272,6 @@
             </div>
 
             {{-- Questions --}}
-            @php
-                $answerFields = ['first_answer_id', 'second_answer_id', 'third_answer_id', 'fourth_answer_id', 'fifth_answer_id', 'sixth_answer_id', 'seventh_answer_id', 'eighth_answer_id', 'ninth_answer_id'];
-            @endphp
-
             <div class="space-y-6 p-6">
                 <h2
                     class="flex items-center gap-2 border-b border-sky-200/50 pb-4 text-lg font-bold text-sky-800 dark:border-sky-800/30 dark:text-sky-200">
@@ -284,8 +280,8 @@
                 </h2>
 
                 <div class="grid grid-cols-1 gap-6">
-                    @foreach ($questions as $index => $question)
-                        @php $field = $answerFields[$index] ?? null; @endphp
+                    @foreach ($questions as $question)
+                        @php $field = $question->answerField(); @endphp
                         @if ($field)
                             <flux:field>
                                 <flux:label>{{ $question->label }} - {{ $question->content }} <span

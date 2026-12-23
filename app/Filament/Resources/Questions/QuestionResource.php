@@ -6,6 +6,7 @@ use App\Filament\Resources\Questions\Pages\CreateQuestion;
 use App\Filament\Resources\Questions\Pages\EditQuestion;
 use App\Filament\Resources\Questions\Pages\ListQuestions;
 use App\Filament\Resources\Questions\Pages\ViewQuestion;
+use App\Filament\Resources\Questions\RelationManagers\AnswersRelationManager;
 use App\Filament\Resources\Questions\Schemas\QuestionForm;
 use App\Filament\Resources\Questions\Schemas\QuestionInfolist;
 use App\Filament\Resources\Questions\Tables\QuestionsTable;
@@ -29,6 +30,8 @@ class QuestionResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'content';
 
+    protected static ?string $navigationLabel = 'Questions & Answers';
+
     public static function form(Schema $schema): Schema
     {
         return QuestionForm::configure($schema);
@@ -47,7 +50,7 @@ class QuestionResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            'answers' => AnswersRelationManager::class,
         ];
     }
 

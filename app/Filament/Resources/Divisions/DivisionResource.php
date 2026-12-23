@@ -6,6 +6,8 @@ use App\Filament\Resources\Divisions\Pages\CreateDivision;
 use App\Filament\Resources\Divisions\Pages\EditDivision;
 use App\Filament\Resources\Divisions\Pages\ListDivisions;
 use App\Filament\Resources\Divisions\Pages\ViewDivision;
+use App\Filament\Resources\Divisions\RelationManagers\DistrictsRelationManager;
+use App\Filament\Resources\Divisions\RelationManagers\SitesRelationManager;
 use App\Filament\Resources\Divisions\Schemas\DivisionForm;
 use App\Filament\Resources\Divisions\Schemas\DivisionInfolist;
 use App\Filament\Resources\Divisions\Tables\DivisionsTable;
@@ -45,7 +47,8 @@ class DivisionResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            DistrictsRelationManager::class,
+            SitesRelationManager::class,
         ];
     }
 

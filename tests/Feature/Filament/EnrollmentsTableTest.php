@@ -2,6 +2,7 @@
 
 use App\Enums\RoleEnum;
 use App\Filament\Resources\Enrollments\EnrollmentResource;
+use App\Filament\Resources\Enrollments\Pages\EditEnrollment;
 use App\Filament\Resources\Enrollments\Pages\ListEnrollments;
 use App\Filament\Resources\Enrollments\Pages\ViewEnrollment;
 use App\Models\Answer;
@@ -33,7 +34,10 @@ function seedEnrollmentRow(): Enrollment
 
     $answers = $questions->map(fn ($question) => Answer::factory()->for($question)->create(['label' => 'A']));
 
-    $user = User::factory()->create(['email_verified_at' => now()]);
+    $user = User::factory()->create([
+        'name' => 'Test Examinee',
+        'email_verified_at' => now(),
+    ]);
     Profile::factory()->create(['user_id' => $user->id]);
 
     $enrollment = Enrollment::factory()->create([
@@ -103,6 +107,18 @@ test('enrollments list shows profile and payment columns in serial', function ()
     expect($html)->toContain($enrollment->user->profile->occupation);
     expect($html)->toContain($enrollment->payment->transaction_id);
     expect($html)->toContain('Complete');
+});
+
+test('admin can assign a passer id and it is stored in uppercase', function () {
+    $enrollment = seedEnrollmentRow();
+
+    Livewire::test(EditEnrollment::class, ['record' => $enrollment->id])
+        ->assertOk()
+        ->fillForm(['passer_id' => 'a1b2-c3d4'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($enrollment->fresh()->passer_id)->toBe('A1B2-C3D4');
 });
 
 test('enrollment view page shows full answer text and question', function () {

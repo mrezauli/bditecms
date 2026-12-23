@@ -272,7 +272,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::twoFactorChallengeView(fn () => view('livewire.auth.two-factor-challenge'));
         Fortify::confirmPasswordView(fn () => view('livewire.auth.confirm-password'));
         Fortify::registerView(function () {
-            $questions = Question::currentStatus('active')->orderBy('label')->get();
+            $questions = Question::orderedByLabel();
             $answers = Answer::currentStatus('active')->with('question')->get()->groupBy('question_id');
             $exams = Exam::currentStatus('active')->orderBy('name')->get()->mapWithKeys(fn ($exam) => [$exam->id => $exam->label]);
             $types = Type::currentStatus('active')->orderBy('name')->get()->keyBy('id');

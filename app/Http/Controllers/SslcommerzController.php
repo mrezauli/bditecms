@@ -65,7 +65,13 @@ class SslcommerzController extends Controller
         }
 
         $user = Auth::user();
+        $user->loadMissing('profile.district');
+        $profile = $user->profile;
         $productName = $enrollment->exam->name.' Exam Fee';
+        $phone = $profile?->mobile_number ? '01'.$profile->mobile_number : '01700000000';
+        $address = $profile?->present_address ?: 'Dhaka, Bangladesh';
+        $city = $profile?->district?->name ?: 'Dhaka';
+        $postalCode = $profile?->post_code ? (string) $profile->post_code : '1000';
 
         // Store context for success callback (session-based reconciliation)
         session([
@@ -75,9 +81,9 @@ class SslcommerzController extends Controller
         ]);
 
         try {
-            $response = Sslcommerz::setOrder($payment->amount, $payment->transaction_id, $productName)
-                ->setCustomer($user->name, $user->email)
-                ->setShippingInfo(1, 'Dhaka, Bangladesh')
+            $response = Sslcommerz::setOrder($payment->amount, $payment->transaction_id, $productName, 'Exam Fee')
+                ->setCustomer($user->name, $user->email, $phone, $address, $city, $city, $postalCode)
+                ->setShippingInfo(1, $address, $user->name, $city, $city, $postalCode, 'Bangladesh')
                 ->makePayment();
 
             if ($response->success()) {

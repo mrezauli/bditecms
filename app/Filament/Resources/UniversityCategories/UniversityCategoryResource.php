@@ -6,6 +6,7 @@ use App\Filament\Resources\UniversityCategories\Pages\CreateUniversityCategory;
 use App\Filament\Resources\UniversityCategories\Pages\EditUniversityCategory;
 use App\Filament\Resources\UniversityCategories\Pages\ListUniversityCategories;
 use App\Filament\Resources\UniversityCategories\Pages\ViewUniversityCategory;
+use App\Filament\Resources\UniversityCategories\RelationManagers\UniversitiesRelationManager;
 use App\Filament\Resources\UniversityCategories\Schemas\UniversityCategoryForm;
 use App\Filament\Resources\UniversityCategories\Schemas\UniversityCategoryInfolist;
 use App\Filament\Resources\UniversityCategories\Tables\UniversityCategoriesTable;
@@ -47,7 +48,7 @@ class UniversityCategoryResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            UniversitiesRelationManager::class,
         ];
     }
 

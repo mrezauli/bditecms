@@ -32,7 +32,7 @@ class RegisteredUserController extends FortifyRegisteredUserController
             };
         }
 
-        $questions = Question::currentStatus('active')->orderBy('label')->get();
+        $questions = Question::orderedByLabel();
         $answers = Answer::currentStatus('active')->with('question')->get()->groupBy('question_id');
         $examIds = $intakes->pluck('exam_id')->unique();
         $exams = Exam::whereIn('id', $examIds)->orderBy('name')->get()->mapWithKeys(fn ($exam) => [$exam->id => $exam->label]);

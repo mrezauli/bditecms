@@ -37,7 +37,7 @@ class EnrollmentsTable
      */
     protected static function questionLabel(int $index, string $fallback): string
     {
-        $label = Question::currentStatus('active')->orderBy('label')->skip($index)->value('label');
+        $label = Question::orderedByLabel()->get($index)?->label;
 
         return $label ?? $fallback;
     }
@@ -61,6 +61,17 @@ class EnrollmentsTable
                 self::previewColumn(TextColumn::make('exam.acronym')
                     ->label('Exam')
                     ->sortable()),
+                TextColumn::make('roll_number')
+                    ->label('Roll Number')
+                    ->searchable()
+                    ->sortable()
+                    ->copyable()
+                    ->placeholder('—'),
+                TextColumn::make('passer_id')
+                    ->label('Passer ID')
+                    ->searchable()
+                    ->sortable()
+                    ->placeholder('—'),
                 self::previewColumn(TextColumn::make('user.name')
                     ->label('Name')
                     ->sortable()),
@@ -90,6 +101,8 @@ class EnrollmentsTable
                 self::answerColumn('seventhAnswer', '7th Answer', 6),
                 self::answerColumn('eighthAnswer', '8th Answer', 7),
                 self::answerColumn('ninthAnswer', '9th Answer', 8),
+                self::answerColumn('tenthAnswer', '10th Answer', 9),
+                self::answerColumn('eleventhAnswer', '11th Answer', 10),
                 self::previewColumn(TextColumn::make('user.profile.district.name')
                     ->label('District')),
                 self::previewColumn(TextColumn::make('user.profile.university.acronym')

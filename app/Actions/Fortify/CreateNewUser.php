@@ -11,6 +11,7 @@ use App\Models\Exam;
 use App\Models\Gender;
 use App\Models\Intake;
 use App\Models\Profile;
+use App\Models\Question;
 use App\Models\Site;
 use App\Models\Type;
 use App\Models\University;
@@ -33,6 +34,8 @@ class CreateNewUser implements CreatesNewUsers
      */
     protected function registrationRules(): array
     {
+        $activeQuestionCount = Question::currentStatus('active')->count();
+
         return [
             ...$this->profileRules(),
             'password' => $this->passwordRules(),
@@ -47,6 +50,8 @@ class CreateNewUser implements CreatesNewUsers
             'seventh_answer_id' => ['required', Rule::exists(Answer::class, 'id')],
             'eighth_answer_id' => ['required', Rule::exists(Answer::class, 'id')],
             'ninth_answer_id' => ['required', Rule::exists(Answer::class, 'id')],
+            'tenth_answer_id' => [Rule::requiredIf($activeQuestionCount >= 10), 'nullable', Rule::exists(Answer::class, 'id')],
+            'eleventh_answer_id' => [Rule::requiredIf($activeQuestionCount >= 11), 'nullable', Rule::exists(Answer::class, 'id')],
             'date_of_birth' => ['required', 'date', 'before_or_equal:'.static::minimumDateOfBirth()],
             'gender_id' => ['required', Rule::exists(Gender::class, 'id')],
             'occupation' => ['required', 'string', 'max:20', 'regex:/^[a-zA-Z0-9\s\-\'\.@()]+$/u'],
@@ -166,6 +171,8 @@ class CreateNewUser implements CreatesNewUsers
                 'seventh_answer_id' => $input['seventh_answer_id'],
                 'eighth_answer_id' => $input['eighth_answer_id'],
                 'ninth_answer_id' => $input['ninth_answer_id'],
+                'tenth_answer_id' => $input['tenth_answer_id'] ?? null,
+                'eleventh_answer_id' => $input['eleventh_answer_id'] ?? null,
             ]);
 
             return $user;

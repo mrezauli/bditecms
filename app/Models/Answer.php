@@ -69,4 +69,14 @@ class Answer extends Model
     {
         return $this->hasMany(Enrollment::class, 'ninth_answer_id');
     }
+
+    public function tenthAnswerEnrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class, 'tenth_answer_id');
+    }
+
+    public function eleventhAnswerEnrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class, 'eleventh_answer_id');
+    }
 }
